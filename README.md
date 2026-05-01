@@ -1,7 +1,7 @@
 
 # Flow Pilot - Multi Tool Automation Agent
 
-A powerful, privacy-focused AI agent built with **Model Context Protocol (MCP)**, Electron, React, and TypeScript. This application integrates with multiple services including Google Calendar, Gmail, web search, PDF analysis, and more—while protecting your sensitive data through intelligent routing to local LLMs.
+A powerful, privacy-focused AI agent built with **Model Context Protocol (MCP)**, Electron, React, and TypeScript. This application integrates with multiple services including Google Calendar, Gmail, web search, PDF analysis, and more while protecting your sensitive data through intelligent routing to local LLMs.
 
 ## 🌟 Key Features
 
@@ -169,11 +169,7 @@ mcp-ai-assistant/
 │
 └── Documentation Files
     ├── README.md                 # This file
-    ├── QUICKSTART.md             # Quick reference
     ├── API_KEYS_SETUP.md         # API configuration guide
-    ├── ELECTRON_README.md        # Electron setup
-    ├── IMPLEMENTATION_SUMMARY.md # Implementation details
-    └── FINAL_PROJECT_REPORT.md   # Project report
 ```
 
 ## 🔐 Privacy Protection System
@@ -355,8 +351,8 @@ CMD ["node", "dist/server.js"]
 
 Build and run:
 ```bash
-docker build -t mcp-assistant .
-docker run -p 3000:3000 --env-file .env mcp-assistant
+docker build -t flow-pilot .
+docker run -p 3000:3000 --env-file .env flow-pilot
 ```
 
 ## 🐛 Troubleshooting
@@ -389,54 +385,9 @@ npm run build
 - Check Node.js version (v16+ required)
 - Try: `npm run electron-build` then manually run the app
 
-## 📖 Additional Documentation
-
-- [QUICKSTART.md](./QUICKSTART.md) - Quick reference guide
-- [API_KEYS_SETUP.md](./API_KEYS_SETUP.md) - Complete API setup instructions
-- [ELECTRON_README.md](./ELECTRON_README.md) - Electron configuration
-- [IMPLEMENTATION_SUMMARY.md](./IMPLEMENTATION_SUMMARY.md) - Architecture details
-- [FINAL_PROJECT_REPORT.md](./FINAL_PROJECT_REPORT.md) - Project report
-- [FLOW_PILOT_GUIDE.md](./FLOW_PILOT_GUIDE.md) - Advanced features
-
-## 🤝 Contributing
-
-We welcome contributions! Please:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-### Code Standards
-- TypeScript for type safety
-- ESLint and Prettier for formatting
-- Descriptive commit messages
-- Tests for new features
-
 ## 📝 License
 
 MIT License - See LICENSE file for details
-
-## 👥 Team
-
-**AI Assistant Development Team** - TAMU Sem 3 Project
-
-## 🙏 Acknowledgments
-
-- [Electron](https://www.electronjs.org/) - Cross-platform desktop apps
-- [React](https://react.dev/) - UI library
-- [Vite](https://vitejs.dev/) - Next-gen build tool
-- [Model Context Protocol](https://modelcontextprotocol.io/) - MCP standard
-- [OpenAI](https://openai.com/) & [Anthropic](https://www.anthropic.com/) - AI models
-- [Ollama](https://ollama.ai/) - Local LLM support
-
-## 📞 Support & Feedback
-
-- 📖 Check documentation files
-- 🐛 Open an issue on GitHub
-- 💬 Start a discussion for questions
-- 📧 Contact the development team
 
 ---
 
@@ -446,7 +397,7 @@ MIT License - See LICENSE file for details
 
 ## How to Use
 
-1. **Drop your PDF files here**
+1. **Drop your PDF files**
 2. **That's it!**
 
 Then in your assistant, just say:
@@ -460,7 +411,7 @@ or
 Read my resume.pdf and tell me what's in it
 ```
 
-The assistant will automatically find and load PDFs from this folder!
+The assistant will automatically find and load PDFs!
 
 ## Examples
 
