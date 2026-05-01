@@ -1,0 +1,77 @@
+{
+  "name": "flow-pilot",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/electron/electron/main.js",
+  "homepage": "./",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:backend && npm run build:frontend && npm run build:electron",
+    "build:backend": "tsc src/server.ts src/assistant.ts src/privacy.ts src/providers/calendarGoogle.ts src/providers/emailGmail.ts src/providers/pdfQa.ts src/providers/pizzaDominos.ts src/providers/pizzaPapaJohns.ts src/providers/webSearch.ts src/utils/pdf.ts --outDir dist/src --moduleResolution nodenext --module nodenext --target es2020 --lib es2020 --skipLibCheck --allowSyntheticDefaultImports --esModuleInterop --declaration --sourceMap",
+    "build:frontend": "vite build --config vite.config.ts",
+    "build:electron": "tsc src/electron/main.ts --outDir dist/electron --moduleResolution nodenext --module nodenext --target es2020 --lib es2020 --skipLibCheck --allowSyntheticDefaultImports --esModuleInterop && node -e \"const fs=require('fs'); fs.mkdirSync('dist/electron/electron', { recursive: true }); fs.copyFileSync('src/electron/preload.js', 'dist/electron/electron/preload.js');\"",
+    "start:server": "node dist/src/server.js",
+    "start:assistant": "node dist/src/assistant.js",
+    "dev:server": "tsx src/server.ts",
+    "dev:assistant": "tsx src/assistant.ts",
+    "dev:frontend": "vite",
+    "dev:electron": "npm run build:electron && electron .",
+    "start:electron": "npm run build && electron .",
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "axios": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "googleapis": "^118.0.0",
+    "langchain": "^0.2.18",
+    "nodemailer": "^8.0.5",
+    "openai": "^4.58.0",
+    "pdf-parse": "^1.1.1",
+    "pizzapi": "^0.0.8",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "@types/nodemailer": "^7.0.3",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.2",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.flow-pilot.app",
+    "productName": "Flow Pilot",
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "certificateFile": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
